@@ -22,11 +22,22 @@ let AnalyticsController = class AnalyticsController {
     constructor(analyticsService) {
         this.analyticsService = analyticsService;
     }
-    getByCategory(req) {
-        return this.analyticsService.getByCategory(req.user.id);
+    getByCategory(req, startDate, endDate, onlyPersonal) {
+        return this.analyticsService.getByCategory(req.user.id, startDate, endDate, onlyPersonal === 'true');
     }
-    getDailySpend(req, days) {
-        return this.analyticsService.getDailySpend(req.user.id, days);
+    getByProduct(req, startDate, endDate, onlyPersonal) {
+        return this.analyticsService.getByProduct(req.user.id, startDate, endDate, onlyPersonal === 'true');
+    }
+    getByGroup(req, startDate, endDate) {
+        return this.analyticsService.getByGroup(req.user.id, startDate, endDate);
+    }
+    getTimeSeries(req, startDate, endDate, interval, onlyPersonal) {
+        return this.analyticsService.getTimeSeries(req.user.id, {
+            startDate,
+            endDate,
+            interval,
+            onlyPersonal: onlyPersonal === 'true'
+        });
     }
 };
 exports.AnalyticsController = AnalyticsController;
@@ -34,19 +45,46 @@ __decorate([
     (0, common_1.Get)('by-category'),
     (0, swagger_1.ApiOperation)({ summary: 'Get total spend breakdown by category' }),
     __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Query)('startDate')),
+    __param(2, (0, common_1.Query)('endDate')),
+    __param(3, (0, common_1.Query)('onlyPersonal')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [Object, String, String, String]),
     __metadata("design:returntype", void 0)
 ], AnalyticsController.prototype, "getByCategory", null);
 __decorate([
-    (0, common_1.Get)('daily-spend'),
-    (0, swagger_1.ApiOperation)({ summary: 'Get daily spending trend' }),
+    (0, common_1.Get)('by-product'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get total spend breakdown by product' }),
     __param(0, (0, common_1.Req)()),
-    __param(1, (0, common_1.Query)('days')),
+    __param(1, (0, common_1.Query)('startDate')),
+    __param(2, (0, common_1.Query)('endDate')),
+    __param(3, (0, common_1.Query)('onlyPersonal')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Number]),
+    __metadata("design:paramtypes", [Object, String, String, String]),
     __metadata("design:returntype", void 0)
-], AnalyticsController.prototype, "getDailySpend", null);
+], AnalyticsController.prototype, "getByProduct", null);
+__decorate([
+    (0, common_1.Get)('by-group'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get total spend breakdown by group' }),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Query)('startDate')),
+    __param(2, (0, common_1.Query)('endDate')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, String]),
+    __metadata("design:returntype", void 0)
+], AnalyticsController.prototype, "getByGroup", null);
+__decorate([
+    (0, common_1.Get)('time-series'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get spending trend over time' }),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Query)('startDate')),
+    __param(2, (0, common_1.Query)('endDate')),
+    __param(3, (0, common_1.Query)('interval')),
+    __param(4, (0, common_1.Query)('onlyPersonal')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, String, String, String]),
+    __metadata("design:returntype", void 0)
+], AnalyticsController.prototype, "getTimeSeries", null);
 exports.AnalyticsController = AnalyticsController = __decorate([
     (0, swagger_1.ApiTags)('analytics'),
     (0, swagger_1.ApiBearerAuth)(),

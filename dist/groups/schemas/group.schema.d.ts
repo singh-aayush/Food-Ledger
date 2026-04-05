@@ -6,6 +6,7 @@ export declare class Group extends Document {
     adminId: Types.ObjectId;
     members: any[];
     inviteCode: string;
+    inviteCodeExpiresAt: Date;
     totalSpent: number;
     isActive: boolean;
     settings: Record<string, any>;
@@ -93,6 +94,15 @@ export declare const GroupSchema: import("mongoose").Schema<Group, import("mongo
         id: string;
     }> | undefined;
     inviteCode?: import("mongoose").SchemaDefinitionProperty<string, Group, Document<unknown, {}, Group, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
+        _id: Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
+    inviteCodeExpiresAt?: import("mongoose").SchemaDefinitionProperty<Date, Group, Document<unknown, {}, Group, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
         _id: Types.ObjectId;

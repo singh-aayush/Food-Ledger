@@ -25,6 +25,9 @@ export class Group extends Document {
   @Prop({ required: true, unique: true })
   inviteCode: string;
 
+  @Prop()
+  inviteCodeExpiresAt: Date;
+
   @Prop({ default: 0 })
   totalSpent: number;
 

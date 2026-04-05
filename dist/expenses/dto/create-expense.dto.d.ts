@@ -3,11 +3,13 @@ export declare class CreateExpenseDto {
     date: string;
     foodItemId?: string;
     customName?: string;
-    categoryId: string;
+    categoryId?: string;
+    categoryName?: string;
     groupId?: string;
     quantity?: number;
     note?: string;
     tags?: string[];
     location?: string;
     isShared?: boolean;
+    splitWith?: string[];
 }

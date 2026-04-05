@@ -29,6 +29,15 @@ let ExpensesController = class ExpensesController {
     findAll(req, query) {
         return this.expensesService.findAll(req.user.id, query);
     }
+    findRecent(req) {
+        return this.expensesService.findRecent(req.user.id);
+    }
+    findByGroup(req, groupId) {
+        return this.expensesService.findByGroup(groupId, req.user.id);
+    }
+    findPersonal(req, query) {
+        return this.expensesService.findPersonal(req.user.id, query);
+    }
     findOne(req, id) {
         return this.expensesService.findOne(id, req.user.id);
     }
@@ -55,6 +64,32 @@ __decorate([
     __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", void 0)
 ], ExpensesController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)('recent'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get last 5 expenses and total spend summary' }),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ExpensesController.prototype, "findRecent", null);
+__decorate([
+    (0, common_1.Get)('group/:groupId'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get all expenses within a specific group' }),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Param)('groupId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String]),
+    __metadata("design:returntype", void 0)
+], ExpensesController.prototype, "findByGroup", null);
+__decorate([
+    (0, common_1.Get)('personal'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get personal expense history (non-group)' }),
+    __param(0, (0, common_1.Req)()),
+    __param(1, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", void 0)
+], ExpensesController.prototype, "findPersonal", null);
 __decorate([
     (0, common_1.Get)(':id'),
     (0, swagger_1.ApiOperation)({ summary: 'Get a single expense' }),

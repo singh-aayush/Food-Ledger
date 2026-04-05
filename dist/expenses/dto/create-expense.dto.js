@@ -18,12 +18,14 @@ class CreateExpenseDto {
     foodItemId;
     customName;
     categoryId;
+    categoryName;
     groupId;
     quantity;
     note;
     tags;
     location;
     isShared;
+    splitWith;
 }
 exports.CreateExpenseDto = CreateExpenseDto;
 __decorate([
@@ -51,11 +53,17 @@ __decorate([
     __metadata("design:type", String)
 ], CreateExpenseDto.prototype, "customName", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ example: 'ObjectId-of-category' }),
+    (0, swagger_1.ApiProperty)({ example: 'ObjectId-of-category', required: false }),
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], CreateExpenseDto.prototype, "categoryId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 'Food & Dining', required: false }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], CreateExpenseDto.prototype, "categoryName", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'ObjectId-of-group', required: false }),
     (0, class_validator_1.IsString)(),
@@ -92,4 +100,10 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
 ], CreateExpenseDto.prototype, "isShared", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [String], example: ['userId1', 'userId2'], required: false }),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], CreateExpenseDto.prototype, "splitWith", void 0);
 //# sourceMappingURL=create-expense.dto.js.map

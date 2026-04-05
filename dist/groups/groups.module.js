@@ -12,19 +12,27 @@ const mongoose_1 = require("@nestjs/mongoose");
 const groups_service_1 = require("./groups.service");
 const groups_controller_1 = require("./groups.controller");
 const group_schema_1 = require("./schemas/group.schema");
+const debt_schema_1 = require("./schemas/debt.schema");
 const users_module_1 = require("../users/users.module");
+const expense_schema_1 = require("../expenses/schemas/expense.schema");
+const cloudinary_module_1 = require("../common/cloudinary/cloudinary.module");
 let GroupsModule = class GroupsModule {
 };
 exports.GroupsModule = GroupsModule;
 exports.GroupsModule = GroupsModule = __decorate([
     (0, common_1.Module)({
         imports: [
-            mongoose_1.MongooseModule.forFeature([{ name: group_schema_1.Group.name, schema: group_schema_1.GroupSchema }]),
+            mongoose_1.MongooseModule.forFeature([
+                { name: group_schema_1.Group.name, schema: group_schema_1.GroupSchema },
+                { name: expense_schema_1.Expense.name, schema: expense_schema_1.ExpenseSchema },
+                { name: debt_schema_1.Debt.name, schema: debt_schema_1.DebtSchema }
+            ]),
             users_module_1.UsersModule,
+            cloudinary_module_1.CloudinaryModule,
         ],
         providers: [groups_service_1.GroupsService],
         controllers: [groups_controller_1.GroupsController],
-        exports: [groups_service_1.GroupsService],
+        exports: [groups_service_1.GroupsService, mongoose_1.MongooseModule],
     })
 ], GroupsModule);
 //# sourceMappingURL=groups.module.js.map

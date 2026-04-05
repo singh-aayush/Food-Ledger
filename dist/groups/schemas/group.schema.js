@@ -19,6 +19,7 @@ let Group = class Group extends mongoose_2.Document {
     adminId;
     members;
     inviteCode;
+    inviteCodeExpiresAt;
     totalSpent;
     isActive;
     settings;
@@ -52,6 +53,10 @@ __decorate([
     (0, mongoose_1.Prop)({ required: true, unique: true }),
     __metadata("design:type", String)
 ], Group.prototype, "inviteCode", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Date)
+], Group.prototype, "inviteCodeExpiresAt", void 0);
 __decorate([
     (0, mongoose_1.Prop)({ default: 0 }),
     __metadata("design:type", Number)

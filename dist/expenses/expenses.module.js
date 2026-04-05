@@ -13,6 +13,8 @@ const expenses_service_1 = require("./expenses.service");
 const expenses_controller_1 = require("./expenses.controller");
 const expense_schema_1 = require("./schemas/expense.schema");
 const users_module_1 = require("../users/users.module");
+const categories_module_1 = require("../categories/categories.module");
+const groups_module_1 = require("../groups/groups.module");
 let ExpensesModule = class ExpensesModule {
 };
 exports.ExpensesModule = ExpensesModule;
@@ -21,6 +23,8 @@ exports.ExpensesModule = ExpensesModule = __decorate([
         imports: [
             mongoose_1.MongooseModule.forFeature([{ name: expense_schema_1.Expense.name, schema: expense_schema_1.ExpenseSchema }]),
             users_module_1.UsersModule,
+            categories_module_1.CategoriesModule,
+            groups_module_1.GroupsModule,
         ],
         providers: [expenses_service_1.ExpensesService],
         controllers: [expenses_controller_1.ExpensesController],

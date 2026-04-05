@@ -17,10 +17,30 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const user_schema_1 = require("./schemas/user.schema");
+const cloudinary_service_1 = require("../common/cloudinary/cloudinary.service");
 let UsersService = class UsersService {
     userModel;
-    constructor(userModel) {
+    cloudinaryService;
+    constructor(userModel, cloudinaryService) {
         this.userModel = userModel;
+        this.cloudinaryService = cloudinaryService;
+    }
+    async updateProfile(id, updateUserDto, file) {
+        const user = await this.userModel.findById(id).exec();
+        if (!user)
+            throw new common_1.NotFoundException('User not found');
+        const updateData = { ...updateUserDto };
+        if (file) {
+            if (user.avatar) {
+                const publicId = this.cloudinaryService.getPublicId(user.avatar);
+                if (publicId) {
+                    await this.cloudinaryService.deleteImage(publicId);
+                }
+            }
+            const result = (await this.cloudinaryService.uploadImage(file));
+            updateData.avatar = result.secure_url;
+        }
+        return this.userModel.findByIdAndUpdate(id, updateData, { returnDocument: 'after' }).exec();
     }
     async create(createUserDto) {
         const createdUser = new this.userModel(createUserDto);
@@ -37,6 +57,7 @@ exports.UsersService = UsersService;
 exports.UsersService = UsersService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_1.InjectModel)(user_schema_1.User.name)),
-    __metadata("design:paramtypes", [mongoose_2.Model])
+    __metadata("design:paramtypes", [mongoose_2.Model,
+        cloudinary_service_1.CloudinaryService])
 ], UsersService);
 //# sourceMappingURL=users.service.js.map

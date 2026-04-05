@@ -1,7 +1,10 @@
-import { Controller, Get, Post, Body, Param, UseGuards, Req } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { Controller, Get, Post, Body, Param, Patch, Delete, UseGuards, Req, UseInterceptors, UploadedFile, ParseFilePipe, MaxFileSizeValidator, FileTypeValidator } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiConsumes, ApiBody } from '@nestjs/swagger';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { GroupsService } from './groups.service';
 import { CreateGroupDto } from './dto/create-group.dto';
+import { UpdateGroupDto } from './dto/update-group.dto';
+import { CreateDebtDto } from './dto/create-debt.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('groups')
@@ -30,8 +33,76 @@ export class GroupsController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Get group details' })
+  @ApiOperation({ summary: 'Get group details including member contributions and active debts' })
   findOne(@Req() req, @Param('id') id: string) {
     return this.groupsService.findOne(id, req.user.id);
+  }
+
+  @Patch(':id')
+  @UseInterceptors(FileInterceptor('file'))
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string' },
+        description: { type: 'string' },
+        file: { type: 'string', format: 'binary' },
+      },
+    },
+  })
+  @ApiOperation({ summary: 'Update group details and/or Avatar (Admin only, Max 5MB)' })
+  update(
+    @Req() req,
+    @Param('id') id: string,
+    @Body() updateGroupDto: UpdateGroupDto,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }), // 5MB
+          new FileTypeValidator({ fileType: '.(png|jpeg|jpg|webp)' }),
+        ],
+        fileIsRequired: false,
+      }),
+    )
+    file?: Express.Multer.File,
+  ) {
+    return this.groupsService.updateGroup(id, req.user.id, updateGroupDto, file);
+  }
+
+  @Patch(':id/refresh-invite')
+  @ApiOperation({ summary: 'Generate a new invite code (Admin only)' })
+  refreshInvite(@Req() req, @Param('id') id: string) {
+    return this.groupsService.refreshInviteCode(id, req.user.id);
+  }
+
+  @Post(':id/debts')
+  @ApiOperation({ summary: 'Record a "paid on behalf" entry (Debt)' })
+  addDebt(@Req() req, @Param('id') id: string, @Body() createDebtDto: CreateDebtDto) {
+    return this.groupsService.addDebt(id, req.user.id, createDebtDto);
+  }
+
+  @Get(':id/members/:userId/debts')
+  @ApiOperation({ summary: 'Get full debt history for a specific member' })
+  getMemberDebts(@Param('id') id: string, @Param('userId') userId: string) {
+    return this.groupsService.getMemberDebtHistory(id, userId);
+  }
+
+  @Patch(':id/debts/:debtId/settle')
+  @ApiOperation({ summary: 'Mark a debt as settled (Admin or Payer only)' })
+  settleDebt(@Req() req, @Param('id') id: string, @Param('debtId') debtId: string) {
+    return this.groupsService.settleDebt(id, req.user.id, debtId);
+  }
+
+  @Delete(':id/members/:userId')
+  @ApiOperation({ summary: 'Remove a member and their group expenses (Admin only)' })
+  removeMember(@Req() req, @Param('id') id: string, @Param('userId') userId: string) {
+    return this.groupsService.removeMember(id, req.user.id, userId);
+  }
+
+  @Patch(':id/members/:userId/role')
+  @ApiOperation({ summary: 'Update a members role (Admin only)' })
+  updateMemberRole(@Req() req, @Param('id') id: string, @Param('userId') userId: string, @Body('role') role: string) {
+    return this.groupsService.updateMemberRole(id, req.user.id, userId, role);
   }
 }

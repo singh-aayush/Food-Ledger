@@ -22,10 +22,15 @@ export class CreateExpenseDto {
   @IsOptional()
   customName?: string;
 
-  @ApiProperty({ example: 'ObjectId-of-category' })
+  @ApiProperty({ example: 'ObjectId-of-category', required: false })
   @IsString()
-  @IsNotEmpty()
-  categoryId: string;
+  @IsOptional()
+  categoryId?: string;
+
+  @ApiProperty({ example: 'Food & Dining', required: false })
+  @IsString()
+  @IsOptional()
+  categoryName?: string;
 
   @ApiProperty({ example: 'ObjectId-of-group', required: false })
   @IsString()
@@ -56,4 +61,9 @@ export class CreateExpenseDto {
   @IsBoolean()
   @IsOptional()
   isShared?: boolean;
+
+  @ApiProperty({ type: [String], example: ['userId1', 'userId2'], required: false })
+  @IsArray()
+  @IsOptional()
+  splitWith?: string[];
 }
