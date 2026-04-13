@@ -34,6 +34,12 @@ exports.AppModule = AppModule = __decorate([
                 imports: [config_1.ConfigModule],
                 useFactory: async (configService) => ({
                     uri: configService.get('MONGODB_URI'),
+                    maxPoolSize: 10,
+                    minPoolSize: 5,
+                    socketTimeoutMS: 45000,
+                    connectTimeoutMS: 30000,
+                    waitQueueTimeoutMS: 30000,
+                    family: 4,
                 }),
                 inject: [config_1.ConfigService],
             }),

@@ -22,6 +22,12 @@ import { SharedTasksModule } from './tasks/shared-tasks.module';
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
         uri: configService.get<string>('MONGODB_URI'),
+        maxPoolSize: 10,
+        minPoolSize: 5,
+        socketTimeoutMS: 45000,
+        connectTimeoutMS: 30000,
+        waitQueueTimeoutMS: 30000,
+        family: 4,
       }),
       inject: [ConfigService],
     }),

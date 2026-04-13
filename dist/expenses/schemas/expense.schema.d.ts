@@ -35,34 +35,7 @@ export declare const ExpenseSchema: import("mongoose").Schema<Expense, import("m
 }, "id"> & {
     id: string;
 }, {
-    date?: import("mongoose").SchemaDefinitionProperty<Date, Expense, Document<unknown, {}, Expense, {
-        id: string;
-    }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
-        _id: Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & {
-        id: string;
-    }> | undefined;
     _id?: import("mongoose").SchemaDefinitionProperty<Types.ObjectId, Expense, Document<unknown, {}, Expense, {
-        id: string;
-    }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
-        _id: Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & {
-        id: string;
-    }> | undefined;
-    currency?: import("mongoose").SchemaDefinitionProperty<string, Expense, Document<unknown, {}, Expense, {
-        id: string;
-    }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
-        _id: Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & {
-        id: string;
-    }> | undefined;
-    tags?: import("mongoose").SchemaDefinitionProperty<string[], Expense, Document<unknown, {}, Expense, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
         _id: Types.ObjectId;
@@ -116,6 +89,15 @@ export declare const ExpenseSchema: import("mongoose").Schema<Expense, import("m
     }, "id"> & {
         id: string;
     }> | undefined;
+    currency?: import("mongoose").SchemaDefinitionProperty<string, Expense, Document<unknown, {}, Expense, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
+        _id: Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
     categoryId?: import("mongoose").SchemaDefinitionProperty<Types.ObjectId, Expense, Document<unknown, {}, Expense, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
@@ -143,7 +125,25 @@ export declare const ExpenseSchema: import("mongoose").Schema<Expense, import("m
     }, "id"> & {
         id: string;
     }> | undefined;
+    tags?: import("mongoose").SchemaDefinitionProperty<string[], Expense, Document<unknown, {}, Expense, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
+        _id: Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
     location?: import("mongoose").SchemaDefinitionProperty<string, Expense, Document<unknown, {}, Expense, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
+        _id: Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
+    date?: import("mongoose").SchemaDefinitionProperty<Date, Expense, Document<unknown, {}, Expense, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Expense & Required<{
         _id: Types.ObjectId;

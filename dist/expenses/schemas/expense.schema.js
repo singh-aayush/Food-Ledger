@@ -94,4 +94,9 @@ exports.Expense = Expense = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Expense);
 exports.ExpenseSchema = mongoose_1.SchemaFactory.createForClass(Expense);
+exports.ExpenseSchema.index({ userId: 1, date: -1 });
+exports.ExpenseSchema.index({ userId: 1, categoryId: 1 });
+exports.ExpenseSchema.index({ userId: 1, groupId: 1 });
+exports.ExpenseSchema.index({ date: 1 });
+exports.ExpenseSchema.index({ groupId: 1 });
 //# sourceMappingURL=expense.schema.js.map

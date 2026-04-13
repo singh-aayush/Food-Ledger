@@ -30,15 +30,6 @@ export declare const GroupSchema: import("mongoose").Schema<Group, import("mongo
 }, "id"> & {
     id: string;
 }, {
-    name?: import("mongoose").SchemaDefinitionProperty<string, Group, Document<unknown, {}, Group, {
-        id: string;
-    }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
-        _id: Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & {
-        id: string;
-    }> | undefined;
     _id?: import("mongoose").SchemaDefinitionProperty<Types.ObjectId, Group, Document<unknown, {}, Group, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
@@ -48,16 +39,7 @@ export declare const GroupSchema: import("mongoose").Schema<Group, import("mongo
     }, "id"> & {
         id: string;
     }> | undefined;
-    avatar?: import("mongoose").SchemaDefinitionProperty<string, Group, Document<unknown, {}, Group, {
-        id: string;
-    }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
-        _id: Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & {
-        id: string;
-    }> | undefined;
-    totalSpent?: import("mongoose").SchemaDefinitionProperty<number, Group, Document<unknown, {}, Group, {
+    name?: import("mongoose").SchemaDefinitionProperty<string, Group, Document<unknown, {}, Group, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
         _id: Types.ObjectId;
@@ -67,6 +49,15 @@ export declare const GroupSchema: import("mongoose").Schema<Group, import("mongo
         id: string;
     }> | undefined;
     description?: import("mongoose").SchemaDefinitionProperty<string, Group, Document<unknown, {}, Group, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
+        _id: Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
+    avatar?: import("mongoose").SchemaDefinitionProperty<string, Group, Document<unknown, {}, Group, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
         _id: Types.ObjectId;
@@ -103,6 +94,15 @@ export declare const GroupSchema: import("mongoose").Schema<Group, import("mongo
         id: string;
     }> | undefined;
     inviteCodeExpiresAt?: import("mongoose").SchemaDefinitionProperty<Date, Group, Document<unknown, {}, Group, {
+        id: string;
+    }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
+        _id: Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
+    totalSpent?: import("mongoose").SchemaDefinitionProperty<number, Group, Document<unknown, {}, Group, {
         id: string;
     }, import("mongoose").DefaultSchemaOptions> & Omit<Group & Required<{
         _id: Types.ObjectId;

@@ -83,7 +83,7 @@ export class GroupsService {
   }
 
   async findAll(userId: string): Promise<Group[]> {
-    return this.groupModel.find({ 'members.userId': new Types.ObjectId(userId) }).exec();
+    return this.groupModel.find({ 'members.userId': new Types.ObjectId(userId) }).lean().exec() as any;
   }
 
   async findOne(id: string, userId: string): Promise<any> {
@@ -171,6 +171,7 @@ export class GroupsService {
     })
     .populate('payerId', 'name avatar')
     .sort({ createdAt: -1 })
+    .lean()
     .exec();
   }
 

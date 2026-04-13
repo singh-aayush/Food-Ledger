@@ -73,4 +73,5 @@ exports.Group = Group = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })
 ], Group);
 exports.GroupSchema = mongoose_1.SchemaFactory.createForClass(Group);
+exports.GroupSchema.index({ 'members.userId': 1 });
 //# sourceMappingURL=group.schema.js.map

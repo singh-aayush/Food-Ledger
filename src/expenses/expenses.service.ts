@@ -83,6 +83,7 @@ export class ExpensesService {
       .limit(limit)
       .populate('categoryId')
       .populate('foodItemId')
+      .lean()
       .exec();
 
     const total = await this.expenseModel.countDocuments(query);
@@ -97,9 +98,10 @@ export class ExpensesService {
       .limit(5)
       .populate('categoryId')
       .populate('foodItemId')
+      .lean()
       .exec();
 
-    const user = await this.userModel.findById(userId).select('totalSpent').exec();
+    const user = await this.userModel.findById(userId).select('totalSpent').lean().exec();
 
     return {
       recentExpenses: expenses,
@@ -113,6 +115,7 @@ export class ExpensesService {
       .sort({ date: -1 })
       .populate('userId', 'name avatar')
       .populate('categoryId')
+      .lean()
       .exec();
 
     return expenses;
@@ -140,6 +143,7 @@ export class ExpensesService {
       .limit(limit)
       .populate('categoryId')
       .populate('foodItemId')
+      .lean()
       .exec();
 
     const totalCount = await this.expenseModel.countDocuments(query);

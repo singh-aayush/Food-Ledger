@@ -50,3 +50,11 @@ export class Expense extends Document {
 }
 
 export const ExpenseSchema = SchemaFactory.createForClass(Expense);
+
+// Indexes for performance optimization
+ExpenseSchema.index({ userId: 1, date: -1 }); // Recent history for a user
+ExpenseSchema.index({ userId: 1, categoryId: 1 }); // Category analytics
+ExpenseSchema.index({ userId: 1, groupId: 1 }); // Group analytics
+ExpenseSchema.index({ date: 1 }); // Time-series queries
+ExpenseSchema.index({ groupId: 1 }); // Group-specific queries
+

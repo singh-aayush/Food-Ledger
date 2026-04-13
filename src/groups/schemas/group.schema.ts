@@ -39,3 +39,6 @@ export class Group extends Document {
 }
 
 export const GroupSchema = SchemaFactory.createForClass(Group);
+
+// Indexes
+GroupSchema.index({ 'members.userId': 1 });

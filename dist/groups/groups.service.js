@@ -81,7 +81,7 @@ let GroupsService = class GroupsService {
         return this.groupModel.findByIdAndUpdate(groupId, { inviteCode: code, inviteCodeExpiresAt: expiresAt }, { returnDocument: 'after' }).exec();
     }
     async findAll(userId) {
-        return this.groupModel.find({ 'members.userId': new mongoose_2.Types.ObjectId(userId) }).exec();
+        return this.groupModel.find({ 'members.userId': new mongoose_2.Types.ObjectId(userId) }).lean().exec();
     }
     async findOne(id, userId) {
         const group = await this.groupModel.findOne({ _id: id, 'members.userId': userId }).populate('members.userId', 'name email avatar').lean().exec();
@@ -155,6 +155,7 @@ let GroupsService = class GroupsService {
         })
             .populate('payerId', 'name avatar')
             .sort({ createdAt: -1 })
+            .lean()
             .exec();
     }
     async settleDebt(groupId, adminOrPayerId, debtId) {

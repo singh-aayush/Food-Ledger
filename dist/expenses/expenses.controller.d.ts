@@ -5,41 +5,33 @@ export declare class ExpensesController {
     constructor(expensesService: ExpensesService);
     create(req: any, createExpenseDto: CreateExpenseDto): Promise<import("./schemas/expense.schema").Expense>;
     findAll(req: any, query: any): Promise<{
-        expenses: (import("mongoose").Document<unknown, {}, import("./schemas/expense.schema").Expense, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/expense.schema").Expense & Required<{
+        expenses: (import("./schemas/expense.schema").Expense & Required<{
             _id: import("mongoose").Types.ObjectId;
         }> & {
             __v: number;
-        } & {
-            id: string;
         })[];
         total: number;
         page: any;
         lastPage: number;
     }>;
     findRecent(req: any): Promise<{
-        recentExpenses: (import("mongoose").Document<unknown, {}, import("./schemas/expense.schema").Expense, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/expense.schema").Expense & Required<{
+        recentExpenses: (import("./schemas/expense.schema").Expense & Required<{
             _id: import("mongoose").Types.ObjectId;
         }> & {
             __v: number;
-        } & {
-            id: string;
         })[];
         totalEntireHistoryExpense: number;
     }>;
-    findByGroup(req: any, groupId: string): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/expense.schema").Expense, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/expense.schema").Expense & Required<{
+    findByGroup(req: any, groupId: string): Promise<(import("./schemas/expense.schema").Expense & Required<{
         _id: import("mongoose").Types.ObjectId;
     }> & {
         __v: number;
-    } & {
-        id: string;
     })[]>;
     findPersonal(req: any, query: any): Promise<{
-        expenses: (import("mongoose").Document<unknown, {}, import("./schemas/expense.schema").Expense, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/expense.schema").Expense & Required<{
+        expenses: (import("./schemas/expense.schema").Expense & Required<{
             _id: import("mongoose").Types.ObjectId;
         }> & {
             __v: number;
-        } & {
-            id: string;
         })[];
         totalAmount: any;
         totalCount: number;

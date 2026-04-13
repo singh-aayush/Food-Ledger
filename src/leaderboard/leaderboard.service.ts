@@ -18,6 +18,7 @@ export class LeaderboardService {
       .sort({ totalSpent: -1 })
       .limit(10)
       .select('name avatar totalSpent currency')
+      .lean()
       .exec();
   }
 
