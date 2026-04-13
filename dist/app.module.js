@@ -21,6 +21,8 @@ const categories_module_1 = require("./categories/categories.module");
 const leaderboard_module_1 = require("./leaderboard/leaderboard.module");
 const analytics_module_1 = require("./analytics/analytics.module");
 const monitoring_module_1 = require("./monitoring/monitoring.module");
+const schedule_1 = require("@nestjs/schedule");
+const shared_tasks_module_1 = require("./tasks/shared-tasks.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -44,6 +46,8 @@ exports.AppModule = AppModule = __decorate([
             leaderboard_module_1.LeaderboardModule,
             analytics_module_1.AnalyticsModule,
             monitoring_module_1.MonitoringModule,
+            schedule_1.ScheduleModule.forRoot(),
+            shared_tasks_module_1.SharedTasksModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

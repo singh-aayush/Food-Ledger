@@ -12,6 +12,8 @@ import { CategoriesModule } from './categories/categories.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { SharedTasksModule } from './tasks/shared-tasks.module';
 
 @Module({
   imports: [
@@ -32,6 +34,8 @@ import { MonitoringModule } from './monitoring/monitoring.module';
     LeaderboardModule,
     AnalyticsModule,
     MonitoringModule,
+    ScheduleModule.forRoot(),
+    SharedTasksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
